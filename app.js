@@ -1,7 +1,6 @@
 require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
-const PORT = process.env.PORT || 5000;
 const MONGO_URI = process.env.MONGO_URI;
 
 const databaseConnect = async () => {
@@ -72,6 +71,10 @@ app.delete('/deleteOne/:title', async (req, res) => {
         res.status(500).json({ message: 'Internal server error' });
     }
 });
+module.exports = app;
 
-databaseConnect();
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+if (require.main === module) {
+    databaseConnect();
+    const PORT = process.env.PORT || 5000;
+    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
